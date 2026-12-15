@@ -25,9 +25,31 @@
   --accent-foreground: oklch(14.1% 0.005 285.823);
   --destructive: oklch(57.7% 0.245 27.325);
   --destructive-foreground: oklch(98.5% 0 0);
-  --border: oklch(92% 0.004 286.32);
-  --input: oklch(92% 0.004 286.32);
-  --ring: oklch(62.3% 0.214 259.815);
+  --border: #e4ded0;
+  --input: #e4ded0;
+  --ring: #3f409e;
+  --color-cream: #f7f3ea;
+  --color-ink: #1d1b3a;
+  --color-indigo: #3f409e;
+  --color-indigo-dark: #2f2f80;
+  --color-midnight: #23214f;
+  --color-violet: #5849b4;
+  --color-iris: #4a52b5;
+  --color-cornflower: #3962a4;
+  --color-orchid: #9e4d97;
+  --color-berry: #a5445c;
+  --color-teal: #1b618c;
+  --color-petal: #f8e2e5;
+  --color-blush: #f5cbd4;
+  --color-rose: #f0b2c0;
+  --color-flamingo: #f4bdb8;
+  --color-pine: #123a33;
+  --color-forest-night: #0d302b;
+  --color-sage: #a8c3a6;
+  --color-wheat: #e5d7a2;
+  --color-spruce: #245048;
+  --color-moss: #5a7f62;
+  --page-gutter: clamp(12px, 2.4vw, 28px);
 }
 
 @theme inline {
@@ -50,8 +72,10 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-sans: var(--font-inter), Inter, sans-serif;
-  --font-heading: var(--font-poppins), Poppins, sans-serif;
+  --font-sans: var(--font-archivo), var(--font-inter), "Archivo", Arial, sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-script: var(--font-caveat), "Caveat", cursive;
+  --font-heading: var(--font-cormorant), var(--font-poppins), serif;
 }
 
 @layer base {
@@ -66,9 +90,9 @@
   }
 
   body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-inter), Inter, sans-serif;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
   }
 
   h1 {
@@ -144,6 +168,10 @@
       padding-left: 24px;
       padding-right: 24px;
     }
+  }
+
+  .font-script {
+    font-family: var(--font-script), "Caveat", cursive;
   }
 }
 
@@ -466,6 +494,16 @@
   }
   100% {
     background-position: 0% 50%;
+  }
+}
+
+@keyframes heroSkyDrift {
+  0%,
+  100% {
+    transform: translate3d(-1.5%, 0%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(1.5%, -1.5%, 0) scale(1.07);
   }
 }
 

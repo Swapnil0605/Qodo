@@ -21,7 +21,7 @@ const zigzagCards: ZigZagCardItem[] = [
     eyebrow: "Preschools & Daycares",
     title: "Built for Early Childhood Learning",
     description:
-      "Simplify daily routines, child behaviour notes, fee schedules, digital receipts, and parent updates across Playgroup, Nursery, LKG, UKG & Daycare.",
+      "Simplify daily routines, child behaviour notes, fee schedules, digital receipts and parent updates across Playgroup, Nursery, LKG, UKG & Daycare.",
     bgColor: "bg-[#0545ff]",
     alignClass: "md:mr-auto md:ml-0",
     pattern: "blue",
@@ -31,7 +31,7 @@ const zigzagCards: ZigZagCardItem[] = [
     eyebrow: "K–12 Schools",
     title: "Organized School Administration",
     description:
-      "Unify class & section management, teacher coordination, live attendance, homework tracking, fee collection, and digital bonafide or leaving certificates.",
+      "Unify class & section management, teacher coordination, live attendance, homework tracking, fee collection and digital bonafide or leaving certificates.",
     bgColor: "bg-[#e3122b]",
     alignClass: "md:ml-auto md:mr-0",
     pattern: "red",
@@ -41,7 +41,7 @@ const zigzagCards: ZigZagCardItem[] = [
     eyebrow: "Colleges & Institutes",
     title: "Centralized Higher-Ed Operations",
     description:
-      "Manage academic departments, degree programmes, courses, faculty coordination, student records, and course-wise fee analytics from one system.",
+      "Manage academic departments, degree programmes, courses, faculty coordination, student records and course-wise fee analytics from one system.",
     bgColor: "bg-[#4c0882]",
     alignClass: "md:mr-auto md:ml-[14%]",
     pattern: "purple",
@@ -51,7 +51,7 @@ const zigzagCards: ZigZagCardItem[] = [
     eyebrow: "Campus Support",
     title: "Guided Onboarding & Mobile Portals",
     description:
-      "Launch smoothly with structured data migration, role-based portals for principals and staff, and connected mobile apps for every campus family.",
+      "Launch smoothly with structured data migration, role-based portals for principals and staff and connected mobile apps for every campus family.",
     bgColor: "bg-[#066e5b]",
     alignClass: "md:ml-auto md:mr-[10%]",
     pattern: "teal",

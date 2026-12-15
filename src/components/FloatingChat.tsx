@@ -36,9 +36,9 @@ export function FloatingChat() {
     setTimeout(() => {
       const responses = {
         services:
-          "Qodo provides Admissions, Attendance, Fee Management, Classes & Timetable, Certificates, Student Notes, and Dedicated Mobile Apps for Preschools, Schools, and Colleges. Visit /services to explore our services!",
+          "Qodo provides Admissions, Attendance, Fee Management, Classes & Timetable, Certificates, Student Notes and Dedicated Mobile Apps for Preschools, Schools and Colleges. Visit /services to explore our services!",
         about:
-          "Qodo is an education management software company built to unify administration, academics, and parent-faculty engagement across preschools, schools, and colleges. Learn more on /about.",
+          "Qodo is an education management software company built to unify administration, academics and parent-faculty engagement across preschools, schools and colleges. Learn more on /about.",
         enquiry:
           "We'd be glad to share how Qodo works for your institution! Visit /contact or call +91 9860507744 / +91 9113882782 to speak with our team.",
         contact:

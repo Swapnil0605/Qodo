@@ -32,11 +32,11 @@ const mobileStories: MobileStory[] = [
     subtitle: "Real-time students, attendance, fee dues & admissions trends",
     accentGradient: "bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950",
     description:
-      "Give principals, directors, and campus heads an instant pulse on institutional health from their phone—combining live metrics, one-tap ERP actions, and monthly enquiry-to-admission charts.",
+      "Give principals, directors and campus heads an instant pulse on institutional health from their phone—combining live metrics, one-tap ERP actions and monthly enquiry-to-admission charts.",
     highlights: [
       "Live counts for total students, active teachers, attendance & fee dues",
       "Today's fee collection and active homework overview at a glance",
-      "One-tap Add Student, Add Teacher, and Collect Fees quick actions",
+      "One-tap Add Student, Add Teacher and Collect Fees quick actions",
       "Live Enquiries vs. Admissions monthly trend chart",
     ],
   },
@@ -51,7 +51,7 @@ const mobileStories: MobileStory[] = [
       "Navigate effortlessly across every daily academic workflow—whether managing directories, assigning homework, updating timetables, or reviewing student health records.",
     highlights: [
       "Students Directory & Staff Directory with instant access",
-      "Classes, Homework, and Timetable management",
+      "Classes, Homework and Timetable management",
       "Certificates, Student Notes, Health Records & Progress Reports",
       "Unified bottom bar for notices, messaging & reports",
     ],
@@ -69,7 +69,7 @@ const mobileStories: MobileStory[] = [
       "Age-band organization from Playgroup (1.5–2.5 yrs) through UKG",
       "Dedicated Daycare Full Day Care batch tracking",
       "Clear teacher assignment badge per classroom",
-      "Instant edit, delete, and '+' floating create actions",
+      "Instant edit, delete and '+' floating create actions",
     ],
   },
   {
@@ -80,7 +80,7 @@ const mobileStories: MobileStory[] = [
     subtitle: "Grade-wise sections and class teacher allocation",
     accentGradient: "bg-gradient-to-br from-blue-950 via-slate-900 to-cyan-950",
     description:
-      "Organize Grades 1 through 12 into sections, assign class teachers, and keep classroom rosters accurate across the academic year.",
+      "Organize Grades 1 through 12 into sections, assign class teachers and keep classroom rosters accurate across the academic year.",
     highlights: [
       "Structured Primary, Middle & High School grade sections",
       "Instant visibility into active classes and assigned teachers",
@@ -95,7 +95,7 @@ const mobileStories: MobileStory[] = [
     subtitle: "B.Tech, B.Sc, B.A., B.Com & MBA course sections",
     accentGradient: "bg-gradient-to-br from-emerald-950 via-slate-900 to-teal-950",
     description:
-      "Scale effortlessly to higher education with department-wise courses, year/semester tracking, and faculty/professor assignments.",
+      "Scale effortlessly to higher education with department-wise courses, year/semester tracking and faculty/professor assignments.",
     highlights: [
       "Supports engineering, science, arts, commerce & management streams",
       "Year-wise course sections with assigned professors",
@@ -110,9 +110,9 @@ const mobileStories: MobileStory[] = [
     subtitle: "Filter by Playgroup, Nursery, LKG, UKG & track dues",
     accentGradient: "bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900",
     description:
-      "Monitor expected, collected, and pending fee amounts in real time with student search, configurable fee rates, and fast fee assignment.",
+      "Monitor expected, collected and pending fee amounts in real time with student search, configurable fee rates and fast fee assignment.",
     highlights: [
-      "Summary cards for Total Expected, Collected, and Pending fees",
+      "Summary cards for Total Expected, Collected and Pending fees",
       "Quick filter pills by preschool class or admission number",
       "Built-in Rates configuration and one-tap Assign Fee workflow",
     ],
@@ -125,7 +125,7 @@ const mobileStories: MobileStory[] = [
     subtitle: "Program filters for B.Tech, B.Sc, B.A. & B.Com",
     accentGradient: "bg-gradient-to-br from-indigo-950 via-slate-900 to-blue-950",
     description:
-      "Manage higher-education fee slabs across degree programs, locate any student by name or admission number, and track pending balances cleanly.",
+      "Manage higher-education fee slabs across degree programs, locate any student by name or admission number and track pending balances cleanly.",
     highlights: [
       "Filter collections by B.Tech, B.Sc, B.A., B.Com & more",
       "Instant search by student name or ADM number",
@@ -140,7 +140,7 @@ const mobileStories: MobileStory[] = [
     subtitle: "Assign Teacher or School Admin access by department",
     accentGradient: "bg-gradient-to-br from-violet-950 via-slate-900 to-indigo-950",
     description:
-      "Onboard teaching, administrative, and support staff in seconds with role-based credentials and department tagging.",
+      "Onboard teaching, administrative and support staff in seconds with role-based credentials and department tagging.",
     highlights: [
       "Simple modal workflow to add staff with login credentials",
       "Select between TEACHER and SCHOOL_ADMIN roles",
@@ -155,7 +155,7 @@ const mobileStories: MobileStory[] = [
     subtitle: "Share academic, behavior & health remarks in one tap",
     accentGradient: "bg-gradient-to-br from-amber-950 via-slate-900 to-orange-950",
     description:
-      "Help teachers log observations across Academic, Behavior, Health, Observation, and General categories—and optionally publish them straight to the parent app feed.",
+      "Help teachers log observations across Academic, Behavior, Health, Observation and General categories—and optionally publish them straight to the parent app feed.",
     highlights: [
       "Tagged note categories for clear student records",
       "One-tap 'Visible to Parent' toggle for instant parent feed sharing",
@@ -170,7 +170,7 @@ const mobileStories: MobileStory[] = [
     subtitle: "Bonafide, Offer Letter & Leaving Certificate workflows",
     accentGradient: "bg-gradient-to-br from-blue-950 via-indigo-950 to-slate-900",
     description:
-      "Replace manual paper certificate registers with digital requests and reason tracking for Bonafide, Offer Letters, and Leaving Certificates.",
+      "Replace manual paper certificate registers with digital requests and reason tracking for Bonafide, Offer Letters and Leaving Certificates.",
     highlights: [
       "Select student and certificate type in seconds",
       "Capture reason/details (passport, school transfer, etc.)",
@@ -184,19 +184,19 @@ const implementationServices = [
     icon: Cloud,
     title: "Campus Onboarding & Data Migration",
     description:
-      "We help import existing student rosters, staff profiles, fee structures, and class schedules smoothly so your team goes live fast.",
+      "We help import existing student rosters, staff profiles, fee structures and class schedules smoothly so your team goes live fast.",
   },
   {
     icon: Settings,
     title: "Institution-Specific Configuration",
     description:
-      "Whether you operate a daycare, K–12 school, or multi-department college, we tailor workflows, fee slabs, and role permissions to match.",
+      "Whether you operate a daycare, K–12 school or multi-department college, we tailor workflows, fee slabs and role permissions to match.",
   },
   {
     icon: Smartphone,
     title: "Seamless Integrations",
     description:
-      "Connect WhatsApp, Email, SMS alerts, digital payment workflows, and reporting exports without disrupting your existing tools.",
+      "Connect WhatsApp, Email, SMS alerts, digital payment workflows and reporting exports without disrupting your existing tools.",
   },
   {
     icon: Headphones,
@@ -226,8 +226,8 @@ export default function ServicesPage() {
               Complete Education Management System for Every Institution
             </h1>
             <p className="text-xl text-gray-600 leading-relaxed">
-              Comprehensive cloud-hosted modules, dedicated mobile apps, and
-              end-to-end onboarding services designed for preschools, schools, and
+              Comprehensive cloud-hosted modules, dedicated mobile apps and
+              end-to-end onboarding services designed for preschools, schools and
               colleges.
             </p>
           </div>
@@ -247,7 +247,7 @@ export default function ServicesPage() {
               </h2>
               <p className="text-lg text-gray-600 leading-relaxed">
                 Watch how effortlessly administrators and educators schedule
-                Parent-Teacher Meetings, coordinate time slots, and manage daily
+                Parent-Teacher Meetings, coordinate time slots and manage daily
                 campus operations inside the Qodo dashboard.
               </p>
               <ul className="space-y-3">
@@ -296,7 +296,7 @@ export default function ServicesPage() {
             </h2>
             <p className="text-lg text-slate-300">
               Modular tools built to support daily operations across preschools,
-              schools, and colleges.
+              schools and colleges.
             </p>
           </div>
 
@@ -410,7 +410,7 @@ export default function ServicesPage() {
             </h2>
             <p className="text-lg text-gray-600">
               Beyond software—we help your institution configure, migrate,
-              train, and scale smoothly.
+              train and scale smoothly.
             </p>
           </div>
 

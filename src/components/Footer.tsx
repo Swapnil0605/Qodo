@@ -16,7 +16,7 @@ export function Footer() {
               />
             </div>
             <p className="text-sm text-gray-400 leading-relaxed">
-              Empowering preschools, schools, and colleges with intelligent
+              Empowering preschools, schools and colleges with intelligent
               education management solutions.
             </p>
             <div className="pt-2 border-t border-gray-800">

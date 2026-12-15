@@ -1,16 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, CircleCheckBig } from "lucide-react";
-import { Navbar } from "@/components/Navbar";
+import { ArrowRight } from "lucide-react";
 import { Footer } from "@/components/Footer";
-import {
-  HeroLoadingOverlay,
-  HeroWordmarkStage,
-  type HeroIntroStage,
-} from "@/components/HeroIntroSequence";
+import { MentalEdgeHero } from "@/components/MentalEdgeHero";
+import { NeedsSection } from "@/components/NeedsSection";
 import { InstitutionSegmentsGrid } from "@/components/InstitutionSegmentsGrid";
 import { ModulesBentoShowcase } from "@/components/ModulesBentoShowcase";
 import { ScrollReveal, ScrollTextReveal } from "@/components/ScrollReveal";
@@ -18,8 +13,8 @@ import { Button } from "@/components/ui/button";
 
 const collaborationBenefits = [
   "Reduce manual administrative workload across departments",
-  "Connect administrators, teachers, students, and parents in real time",
-  "Track academic progress, attendance, and fee status with precision",
+  "Connect administrators, teachers, students and parents in real time",
+  "Track academic progress, attendance and fee status with precision",
   "Scale seamlessly from a single preschool to multi-campus colleges",
 ];
 
@@ -38,106 +33,14 @@ const heroTickerItems = [
 
 export default function HomePage() {
   const router = useRouter();
-  const [introStage, setIntroStage] = useState<HeroIntroStage>("loading");
-
-  const handleFinishLoading = useCallback(() => {
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    setIntroStage(reducedMotion ? "ready" : "blank");
-  }, []);
-
-  useEffect(() => {
-    if (introStage === "blank") {
-      const timer = window.setTimeout(() => setIntroStage("assembling"), 300);
-      return () => window.clearTimeout(timer);
-    }
-    if (introStage === "assembling") {
-      const timer = window.setTimeout(() => setIntroStage("fading"), 2150);
-      return () => window.clearTimeout(timer);
-    }
-    if (introStage === "fading") {
-      const timer = window.setTimeout(() => setIntroStage("ready"), 550);
-      return () => window.clearTimeout(timer);
-    }
-  }, [introStage]);
-
-  const isHeroReady = introStage === "ready";
 
   return (
-    <div className="min-h-screen bg-white">
-      <HeroLoadingOverlay
-        stage={introStage}
-        onFinishLoading={handleFinishLoading}
-      />
+    <div className="min-h-screen bg-[#f7f3ea]">
+      {/* Section 1: Full-Screen Parallax Hero with Integrated Navbar & Floating Pill */}
+      <MentalEdgeHero />
 
-      <Navbar />
-
-      {/* Hero Section */}
-      <section
-        data-intro-stage={introStage}
-        className="hero-indigo-grid relative overflow-hidden min-h-[580px] md:min-h-[640px] flex items-center"
-      >
-        <HeroWordmarkStage stage={introStage} />
-
-        <div
-          className={`container relative z-10 grid md:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-12 items-center py-14 md:py-20 transition-all duration-700 ease-out ${
-            isHeroReady
-              ? "opacity-100 translate-y-0"
-              : "opacity-0 translate-y-4 pointer-events-none select-none"
-          }`}
-        >
-          <div className="space-y-7">
-            <div className="space-y-4">
-
-              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold text-white leading-[1.12] tracking-tight">
-                The Smart Operating System for Modern Schools.
-              </h1>
-              <p className="text-lg sm:text-xl text-indigo-100/90 leading-relaxed max-w-xl">
-                One tool that does it all. Admissions, fees, attendance,
-                communication and much more — right inside Qodo.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button
-                size="lg"
-                onClick={() => router.push("/contact")}
-                className="!h-12 px-7 !py-0 bg-[#fd1a20] hover:bg-[#E63333] text-white text-base font-semibold rounded-xl transition-all hover:shadow-lg hover:scale-105"
-              >
-                Contact Us <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                onClick={() => router.push("/services")}
-                className="!h-12 px-7 !py-0 text-base font-semibold rounded-xl border-2 border-white/75 text-white hover:bg-white/15 hover:border-white"
-              >
-                Explore Our Services
-              </Button>
-            </div>
-            <div className="flex flex-wrap gap-6 text-sm text-indigo-100/90">
-              <div className="flex items-center gap-2">
-                <CircleCheckBig className="h-5 w-5 text-[#4ade80]" />
-                <span>Cloud ERP + Dedicated Mobile Apps</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CircleCheckBig className="h-5 w-5 text-[#4ade80]" />
-                <span>Fast Campus Onboarding</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Side Hero Image */}
-          <div className="relative flex items-center justify-center">
-            <div className="pointer-events-none absolute inset-6 rounded-full bg-indigo-500/25 blur-3xl" />
-            <img
-              src="/images/hero%20image.png"
-              alt="Qodo web and mobile education management software modules including admissions, fees, attendance, academics, certificates, and staff portals"
-              className="relative z-10 w-full max-w-[620px] h-auto object-contain drop-shadow-2xl"
-            />
-          </div>
-        </div>
-      </section>
+      {/* Section 2: "what is it that you need?" Sunset Canyon + Horizontal Card Track */}
+      <NeedsSection />
 
       {/* Horizontal Marquee Ticker Strip */}
       <div
@@ -324,7 +227,7 @@ export default function HomePage() {
             <ScrollReveal variant="split-blur" delayMs={180}>
               <p className="text-xl text-gray-600">
                 Watch how Qodo brings admissions, scheduling, parent-teacher
-                coordination, and daily campus operations together in one place.
+                coordination and daily campus operations together in one place.
               </p>
             </ScrollReveal>
           </div>

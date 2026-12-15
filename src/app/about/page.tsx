@@ -23,7 +23,7 @@ const institutionPillars = [
     icon: GraduationCap,
     title: "Preschools & Daycares",
     description:
-      "Playgroups, Nursery, LKG, UKG, and full-day care centers with daily notes, safe pickup tracking, and fee automation.",
+      "Playgroups, Nursery, LKG, UKG and full-day care centers with daily notes, safe pickup tracking and fee automation.",
     bg: "bg-red-50",
     color: "text-[#fd1a20]",
   },
@@ -31,7 +31,7 @@ const institutionPillars = [
     icon: School,
     title: "K–12 Schools",
     description:
-      "Primary, middle, and senior secondary schools managing classes, homework, timetables, attendance, and parent communication.",
+      "Primary, middle and senior secondary schools managing classes, homework, timetables, attendance and parent communication.",
     bg: "bg-blue-50",
     color: "text-[#0066FF]",
   },
@@ -39,7 +39,7 @@ const institutionPillars = [
     icon: Building2,
     title: "Colleges & Institutes",
     description:
-      "Undergraduate, postgraduate, and professional colleges organizing departments, courses, faculty, and fee analytics.",
+      "Undergraduate, postgraduate and professional colleges organizing departments, courses, faculty and fee analytics.",
     bg: "bg-green-50",
     color: "text-[#44AA44]",
   },
@@ -50,19 +50,19 @@ const values = [
     icon: Layers,
     title: "Connected Education Management System",
     description:
-      "Replace disconnected spreadsheets and registers with a single cloud-based system connecting admissions, academics, finance, and communication.",
+      "Replace disconnected spreadsheets and registers with a single cloud-based system connecting admissions, academics, finance and communication.",
   },
   {
     icon: Users,
     title: "Built Around Educators & Families",
     description:
-      "Clean mobile-first interfaces make daily tasks effortless for principals, teachers, faculty, parents, and students alike.",
+      "Clean mobile-first interfaces make daily tasks effortless for principals, teachers, faculty, parents and students alike.",
   },
   {
     icon: ShieldCheck,
     title: "Reliable, Secure & Role-Based",
     description:
-      "Granular permissions ensure super admins, department heads, teachers, and staff see exactly the tools and data they need.",
+      "Granular permissions ensure super admins, department heads, teachers and staff see exactly the tools and data they need.",
   },
   {
     icon: Sparkles,
@@ -76,17 +76,17 @@ const problemSolution = [
   {
     problem: "Manual Paperwork & Registers",
     solution:
-      "Digital admissions, instant attendance, and automated receipts cut routine admin hours dramatically.",
+      "Digital admissions, instant attendance and automated receipts cut routine admin hours dramatically.",
   },
   {
     problem: "Disconnected Communication Channels",
     solution:
-      "Real-time notes, announcements, homework, and PTM scheduling keep every parent and student informed.",
+      "Real-time notes, announcements, homework and PTM scheduling keep every parent and student informed.",
   },
   {
     problem: "Limited Operational Visibility",
     solution:
-      "Live dashboards surface enquiries, admissions trends, fee collections, and attendance at a glance.",
+      "Live dashboards surface enquiries, admissions trends, fee collections and attendance at a glance.",
   },
   {
     problem: "Fragmented Tools Across Campuses",
@@ -114,7 +114,7 @@ export default function AboutPage() {
             </h1>
             <p className="text-xl text-gray-600 leading-relaxed">
               Qodo is an education management software company built to empower
-              preschools, schools, and colleges with connected, reliable
+              preschools, schools and colleges with connected, reliable
               solutions.
             </p>
           </div>
@@ -130,14 +130,14 @@ export default function AboutPage() {
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed">
               Managing an educational institution requires constant coordination
-              between administrators, teaching staff, students, and families.
-              Traditional manual workflows create delays, communication gaps,
-              and limited visibility.
+              between administrators, teaching staff, students and families.
+              Traditional manual workflows create delays, communication gaps and
+              limited visibility.
             </p>
             <p className="text-lg text-gray-600 leading-relaxed">
               Qodo solves this by bringing admissions, class and course
               management, attendance, fee collection, student notes, digital
-              certificates, and real-time mobile apps together into one clean,
+              certificates and real-time mobile apps together into one clean,
               cloud-based system.
             </p>
             <ul className="space-y-3 pt-2">
@@ -178,7 +178,7 @@ export default function AboutPage() {
             </h2>
             <p className="text-lg text-gray-600">
               Purpose-built configurations that adapt to how your institution
-              teaches, communicates, and operates.
+              teaches, communicates and operates.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
@@ -245,7 +245,7 @@ export default function AboutPage() {
               Why Institutions Choose Qodo
             </h2>
             <p className="text-lg text-gray-600">
-              Designed for reliability, ease of adoption, and long-term growth.
+              Designed for reliability, ease of adoption and long-term growth.
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-8">
