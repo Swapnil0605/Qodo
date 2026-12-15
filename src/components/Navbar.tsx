@@ -14,28 +14,32 @@ const navLinks = [
 
 interface NavbarProps {
   variant?: "hero-inline" | "page";
+  floatingVisible?: boolean;
 }
 
-export function Navbar({ variant = "page" }: NavbarProps) {
+export function Navbar({ variant = "page", floatingVisible }: NavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showFloating, setShowFloating] = useState(false);
 
   useEffect(() => {
-    if (variant !== "hero-inline") return;
+    if (variant !== "hero-inline" || floatingVisible !== undefined) return;
 
     const handleScroll = () => {
-      const triggerY = window.innerHeight * 0.55;
+      const triggerY = window.innerHeight * 0.85;
       setShowFloating(window.scrollY > triggerY);
     };
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [variant]);
+  }, [variant, floatingVisible]);
 
   const isHeroInline = variant === "hero-inline";
+  const effectiveShowFloating =
+    floatingVisible !== undefined ? floatingVisible : showFloating;
+  const hideInlineBar = isHeroInline && effectiveShowFloating;
 
   const renderBrand = (compact: boolean) => (
     <Link
@@ -109,13 +113,27 @@ export function Navbar({ variant = "page" }: NavbarProps) {
               : "w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 h-20 sm:h-24 grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center"
           }
         >
-          <div className="justify-self-start">
+          <div
+            className={`justify-self-start transition-opacity duration-300 ${
+              hideInlineBar ? "opacity-0 pointer-events-none" : "opacity-100"
+            }`}
+          >
             {renderBrand(!isHeroInline)}
           </div>
 
-          {renderLinks(true)}
+          <div
+            className={`transition-opacity duration-300 ${
+              hideInlineBar ? "opacity-0 pointer-events-none" : "opacity-100"
+            }`}
+          >
+            {renderLinks(true)}
+          </div>
 
-          <div className="justify-self-end flex items-center gap-2 sm:gap-3">
+          <div
+            className={`justify-self-end flex items-center gap-2 sm:gap-3 transition-opacity duration-300 ${
+              hideInlineBar ? "opacity-0 pointer-events-none" : "opacity-100"
+            }`}
+          >
             {isHeroInline ? (
               renderCTA(false)
             ) : (
@@ -173,9 +191,9 @@ export function Navbar({ variant = "page" }: NavbarProps) {
       {/* Scrolled Floating Frosted-Glass Pill Navbar (Home Hero Mode) */}
       {isHeroInline && (
         <div
-          aria-hidden={!showFloating}
+          aria-hidden={!effectiveShowFloating}
           className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-24px)] sm:w-[calc(100%-56px)] max-w-[1380px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            showFloating
+            effectiveShowFloating
               ? "opacity-100 translate-y-0 pointer-events-auto"
               : "opacity-0 -translate-y-4 pointer-events-none"
           }`}

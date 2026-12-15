@@ -216,7 +216,7 @@ export function NeedsSection() {
           src="/images/section2_BG.png"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none select-none absolute inset-x-0 bottom-[-8%] sm:bottom-[-12%] w-full h-full object-cover object-bottom will-change-transform z-0"
+          className="pointer-events-none select-none absolute inset-x-0 bottom-[-10%] sm:bottom-[-13%] w-full h-full object-cover object-bottom will-change-transform z-0"
         />
 
         {/* Combined Horizontal Track: Top-Sky Headline -> Bubble-Dropping Wave Cards */}
@@ -227,13 +227,13 @@ export function NeedsSection() {
           {/* Lead Slide: Centered Upper-Sky Intro Headline ("what is it that you need?") */}
           <div
             ref={headingRef}
-            className="w-screen shrink-0 self-start pt-[8svh] sm:pt-[3.5svh] px-6 flex flex-col items-center justify-start text-center select-none"
+            className="w-screen shrink-0 self-start pt-24 sm:pt-[104px] px-6 flex flex-col items-center justify-start text-center select-none"
           >
             <div className="inline-flex flex-col items-start">
-              <p className="font-sans font-light text-[#5849b4] tracking-[0.205em] leading-none text-[clamp(22px,min(4.6vw,7.5svh),68px)] pl-1">
+              <p className="font-sans font-light text-[#5849b4] tracking-[0.205em] leading-none text-[clamp(20px,min(4.2vw,6.2svh),60px)] pl-1">
                 what is it that
               </p>
-              <h2 className="font-serif font-medium text-[#5849b4] leading-[0.82] tracking-[-0.02em] text-[clamp(60px,min(13vw,22svh),190px)] mt-1">
+              <h2 className="font-serif font-medium text-[#5849b4] leading-[0.82] tracking-[-0.02em] text-[clamp(52px,min(11.5vw,17.5svh),168px)] mt-1">
                 you need?
               </h2>
             </div>

@@ -11,6 +11,22 @@ const HERO_EYEBROWS = [
   "every college",
 ] as const;
 
+const HERO_FRAMES = [
+  { src: "/images/hero/Frame1.png", alt: "Open campus landscape" },
+  {
+    src: "/images/hero/Frame2.png",
+    alt: "Campus landscape with preschool building",
+  },
+  {
+    src: "/images/hero/Frame3.png",
+    alt: "Campus landscape with preschool and school buildings",
+  },
+  {
+    src: "/images/hero/Frame4.png",
+    alt: "Complete campus landscape with preschool, school, and college buildings",
+  },
+] as const;
+
 type EyebrowPhase = "visible" | "scattering" | "entering";
 
 /**
@@ -58,6 +74,11 @@ function HeroSpinBadge() {
 export function MentalEdgeHero() {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const activeFrameRef = useRef(0);
+  const showFloatingNavRef = useRef(false);
+  const [activeFrame, setActiveFrame] = useState(0);
+  const [showFloatingNav, setShowFloatingNav] = useState(false);
+  const [isReducedMotion, setIsReducedMotion] = useState(false);
   const [eyebrowIndex, setEyebrowIndex] = useState(0);
   const [eyebrowPhase, setEyebrowPhase] = useState<EyebrowPhase>("visible");
 
@@ -91,6 +112,7 @@ export function MentalEdgeHero() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
     if (reducedMotion) {
+      setIsReducedMotion(true);
       stage.style.setProperty("--hero-p", "0");
       stage.style.setProperty("--hero-lead", "1");
       return;
@@ -110,6 +132,18 @@ export function MentalEdgeHero() {
       const lead = Math.min(1, Math.max(0, (p - 0.18) * 1.85));
       stage.style.setProperty("--hero-p", p.toFixed(4));
       stage.style.setProperty("--hero-lead", lead.toFixed(4));
+
+      const nextFrame = p >= 0.75 ? 3 : p >= 0.5 ? 2 : p >= 0.25 ? 1 : 0;
+      if (nextFrame !== activeFrameRef.current) {
+        activeFrameRef.current = nextFrame;
+        setActiveFrame(nextFrame);
+      }
+
+      const nextShowNav = rect.bottom <= window.innerHeight * 0.5;
+      if (nextShowNav !== showFloatingNavRef.current) {
+        showFloatingNavRef.current = nextShowNav;
+        setShowFloatingNav(nextShowNav);
+      }
     };
 
     const onScroll = () => {
@@ -147,80 +181,27 @@ export function MentalEdgeHero() {
         }
         className="sticky top-0 w-full h-[100svh] overflow-hidden bg-white flex flex-col justify-between"
       >
-        {/* Three Campus Illustrations placed in Left, Bottom-Center & Right zones */}
+        {/* Scroll-Driven Frame-by-Frame Hero Campus Sequence */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
         >
-          {/* Left Flank: Preschool */}
-          <div
-            style={{
-              transform:
-                "translate3d(0, calc(var(--hero-p, 0) * -18px), 0)",
-            }}
-            className="hidden md:block absolute left-3 lg:left-8 xl:left-12 bottom-[14%] lg:bottom-[15%] w-[26vw] max-w-[360px] will-change-transform"
-          >
-            <img
-              src="/images/hero/preschool.png"
-              alt="Preschool campus illustration"
-              className="w-full h-auto object-contain animate-robot-float drop-shadow-[0_14px_28px_rgba(29,27,58,0.08)]"
-            />
-          </div>
-
-          {/* Center-Bottom: School */}
-          <div
-            style={{
-              transform:
-                "translate3d(-50%, calc(var(--hero-p, 0) * -12px), 0)",
-            }}
-            className="hidden md:block absolute left-1/2 bottom-2 lg:bottom-4 w-[28vw] max-w-[400px] will-change-transform"
-          >
-            <img
-              src="/images/hero/school.png"
-              alt="K-12 school campus illustration"
-              style={{ animationDelay: "0.7s" }}
-              className="w-full h-auto object-contain animate-robot-float drop-shadow-[0_14px_28px_rgba(29,27,58,0.08)]"
-            />
-          </div>
-
-          {/* Right Flank: College */}
-          <div
-            style={{
-              transform:
-                "translate3d(0, calc(var(--hero-p, 0) * -22px), 0)",
-            }}
-            className="hidden md:block absolute right-3 lg:right-8 xl:right-12 bottom-[16%] lg:bottom-[18%] w-[27vw] max-w-[385px] will-change-transform"
-          >
-            <img
-              src="/images/hero/college.png"
-              alt="College campus illustration"
-              style={{ animationDelay: "1.4s" }}
-              className="w-full h-auto object-contain animate-robot-float drop-shadow-[0_14px_28px_rgba(29,27,58,0.08)]"
-            />
-          </div>
-
-          {/* Mobile Compact Bottom 3-Building Panorama (< 768px) */}
-          <div className="md:hidden absolute inset-x-2 bottom-4 grid grid-cols-3 items-end gap-1.5 opacity-95">
-            <img
-              src="/images/hero/preschool.png"
-              alt="Preschool campus illustration"
-              className="w-full h-auto object-contain"
-            />
-            <img
-              src="/images/hero/school.png"
-              alt="School campus illustration"
-              className="w-full h-auto object-contain"
-            />
-            <img
-              src="/images/hero/college.png"
-              alt="College campus illustration"
-              className="w-full h-auto object-contain"
-            />
-          </div>
+          {HERO_FRAMES.map((frame, idx) => {
+            const isVisible = idx === 0 || activeFrame >= idx;
+            return (
+              <img
+                key={frame.src}
+                src={frame.src}
+                alt={frame.alt}
+                className={`absolute inset-0 w-full h-full object-cover object-[center_40%] transition-opacity duration-300 ease-out will-change-[opacity] ${isVisible ? "opacity-100" : "opacity-0"
+                  }`}
+              />
+            );
+          })}
         </div>
 
         {/* Integrated Top Navbar */}
-        <Navbar variant="hero-inline" />
+        <Navbar variant="hero-inline" floatingVisible={showFloatingNav} />
 
         {/* Center Typography Lockup (Positioned cleanly in upper-middle open sky above buildings) */}
         <div className="relative z-20 flex-1 flex flex-col items-center justify-start pt-4 sm:pt-8 md:pt-10 lg:pt-12 px-4 text-center select-none">
