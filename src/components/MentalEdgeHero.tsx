@@ -78,7 +78,6 @@ export function MentalEdgeHero() {
   const showFloatingNavRef = useRef(false);
   const [activeFrame, setActiveFrame] = useState(0);
   const [showFloatingNav, setShowFloatingNav] = useState(false);
-  const [isReducedMotion, setIsReducedMotion] = useState(false);
   const [eyebrowIndex, setEyebrowIndex] = useState(0);
   const [eyebrowPhase, setEyebrowPhase] = useState<EyebrowPhase>("visible");
 
@@ -111,12 +110,6 @@ export function MentalEdgeHero() {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (reducedMotion) {
-      setIsReducedMotion(true);
-      stage.style.setProperty("--hero-p", "0");
-      stage.style.setProperty("--hero-lead", "1");
-      return;
-    }
 
     let rafId = 0;
 
@@ -129,9 +122,14 @@ export function MentalEdgeHero() {
       );
       const raw = -rect.top / totalScrollable;
       const p = Math.min(1, Math.max(0, raw));
-      const lead = Math.min(1, Math.max(0, (p - 0.18) * 1.85));
-      stage.style.setProperty("--hero-p", p.toFixed(4));
-      stage.style.setProperty("--hero-lead", lead.toFixed(4));
+      if (reducedMotion) {
+        stage.style.setProperty("--hero-p", "0");
+        stage.style.setProperty("--hero-lead", "1");
+      } else {
+        const lead = Math.min(1, Math.max(0, (p - 0.18) * 1.85));
+        stage.style.setProperty("--hero-p", p.toFixed(4));
+        stage.style.setProperty("--hero-lead", lead.toFixed(4));
+      }
 
       const nextFrame = p >= 0.75 ? 3 : p >= 0.5 ? 2 : p >= 0.25 ? 1 : 0;
       if (nextFrame !== activeFrameRef.current) {
@@ -152,7 +150,7 @@ export function MentalEdgeHero() {
       }
     };
 
-    updateProgress();
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
 
@@ -193,7 +191,7 @@ export function MentalEdgeHero() {
                 key={frame.src}
                 src={frame.src}
                 alt={frame.alt}
-                className={`absolute inset-0 w-full h-full object-cover object-[center_40%] transition-opacity duration-300 ease-out will-change-[opacity] ${isVisible ? "opacity-100" : "opacity-0"
+                className={`absolute inset-0 w-full h-full object-cover object-bottom transition-opacity duration-300 ease-out will-change-[opacity] ${isVisible ? "opacity-100" : "opacity-0"
                   }`}
               />
             );
@@ -206,13 +204,8 @@ export function MentalEdgeHero() {
         {/* Center Typography Lockup (Positioned cleanly in upper-middle open sky above buildings) */}
         <div className="relative z-20 flex-1 flex flex-col items-center justify-start pt-4 sm:pt-8 md:pt-10 lg:pt-12 px-4 text-center select-none">
           <div className="w-full max-w-[1440px] flex flex-col items-center">
-            {/* Scattered-Blur Cycling Eyebrow shifting LEFT on scroll */}
-            <div
-              style={{
-                transform: "translate3d(calc(var(--hero-p, 0) * -12vw), 0, 0)",
-              }}
-              className="will-change-transform min-h-[1.2em] flex items-center justify-center"
-            >
+            {/* Scattered-Blur Cycling Eyebrow (fixed centered in middle) */}
+            <div className="min-h-[1.2em] flex items-center justify-center">
               <p
                 key={HERO_EYEBROWS[eyebrowIndex]}
                 aria-label={currentEyebrow}
@@ -242,13 +235,8 @@ export function MentalEdgeHero() {
               </p>
             </div>
 
-            {/* Huge Display Serif H1 shifting RIGHT on scroll */}
-            <div
-              style={{
-                transform: "translate3d(calc(var(--hero-p, 0) * 10vw), 0, 0)",
-              }}
-              className="will-change-transform"
-            >
+            {/* Huge Display Serif H1 (fixed centered in middle) */}
+            <div>
               <h1 className="font-serif font-medium text-[#1d1b3a] leading-[0.8] tracking-[-0.02em] text-[clamp(72px,15.5vw,210px)] -mt-[0.1em] drop-shadow-[0_4px_24px_rgba(255,255,255,0.98)]">
                 matters.
               </h1>
