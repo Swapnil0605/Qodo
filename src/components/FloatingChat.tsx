@@ -1,7 +1,25 @@
 "use client";
 
 import { useState, type KeyboardEvent } from "react";
-import { MessageCircle, X, Send } from "lucide-react";
+import { X, Send } from "lucide-react";
+
+function WhatsAppIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      <path
+        d="M12.04 2.4C6.8 2.4 2.53 6.67 2.53 11.91c0 1.68.44 3.31 1.27 4.75L2.45 21.6l5.04-1.32c1.39.76 2.95 1.16 4.55 1.16 5.24 0 9.51-4.27 9.51-9.51 0-2.54-.99-4.93-2.79-6.73A9.43 9.43 0 0 0 12.04 2.4Z"
+        fill="#25D366"
+        stroke="#FFFFFF"
+        strokeWidth="1.65"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M17.55 15.8c-.23.65-1.35 1.24-1.87 1.32-.48.08-1.08.11-1.75-.11-.4-.13-.92-.3-1.58-.59-2.78-1.2-4.6-4.01-4.74-4.2-.13-.18-1.13-1.51-1.13-2.87 0-1.37.72-2.04.97-2.32.26-.28.56-.35.74-.35.18 0 .37 0 .54.01.17.01.4-.07.63.48.23.57.79 1.93.86 2.07.07.13.11.3.02.48-.1.18-.13.3-.28.46-.13.16-.29.37-.41.49-.13.13-.28.29-.12.57.16.28.72 1.18 1.54 1.91 1.05.94 1.95 1.24 2.23 1.37.28.13.44.11.6-.07.16-.18.69-.81.87-1.08.18-.28.37-.23.62-.13.26.1 1.62.77 1.9.9.28.13.46.21.53.33.07.11.07.66-.16 1.32Z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}
 
 interface ChatMessage {
   id: number;
@@ -97,10 +115,10 @@ export function FloatingChat() {
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
       {isOpen ? (
         <div className="w-96 max-w-[calc(100vw-2rem)] h-[500px] bg-white rounded-2xl shadow-2xl border border-gray-100 flex flex-col animate-fade-in">
-          <div className="bg-gradient-to-r from-[#fd1a20] to-[#0066FF] text-white p-4 rounded-t-2xl flex items-center justify-between">
+          <div className="bg-gradient-to-r from-[#075E54] to-[#25D366] text-white p-4 rounded-t-2xl flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
-                <MessageCircle className="w-6 h-6" />
+              <div className="w-10 h-10 bg-white/15 rounded-full flex items-center justify-center">
+                <WhatsAppIcon className="w-7 h-7" />
               </div>
               <div>
                 <h3 className="font-bold text-sm">Qodo Support</h3>
@@ -162,10 +180,10 @@ export function FloatingChat() {
       ) : (
         <button
           onClick={() => setIsOpen(true)}
-          aria-label="Open support chat"
-          className="w-14 h-14 bg-gradient-to-r from-[#fd1a20] to-[#0066FF] text-white rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-110 flex items-center justify-center animate-bounce"
+          aria-label="Open WhatsApp support chat"
+          className="w-14 h-14 bg-[#25D366] hover:bg-[#1ebe57] text-white rounded-full shadow-[0_10px_28px_rgba(37,211,102,0.45)] hover:shadow-[0_14px_32px_rgba(37,211,102,0.55)] transition-all hover:scale-110 flex items-center justify-center animate-bounce cursor-pointer"
         >
-          <MessageCircle className="w-6 h-6" />
+          <WhatsAppIcon className="w-9 h-9" />
         </button>
       )}
     </div>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -17,11 +18,18 @@ interface NavbarProps {
   floatingVisible?: boolean;
 }
 
+const emptySubscribe = () => () => {};
+
 export function Navbar({ variant = "page", floatingVisible }: NavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showFloating, setShowFloating] = useState(false);
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   useEffect(() => {
     if (variant !== "hero-inline" || floatingVisible !== undefined) return;
@@ -47,10 +55,10 @@ export function Navbar({ variant = "page", floatingVisible }: NavbarProps) {
       className="inline-flex items-center shrink-0 hover:opacity-90 transition-opacity"
     >
       <img
-        src="/images/Qodo%20Colourful%20Education%20Logo.png"
-        alt="Qodo Education Management Logo"
+        src="/images/logo.png"
+        alt="Eduneev Kids Preschool Logo"
         className={`w-auto object-contain ${
-          compact ? "h-10 sm:h-12" : "h-12 sm:h-16 lg:h-[72px]"
+          compact ? "h-10 sm:h-12" : "h-11 sm:h-14 lg:h-[64px]"
         }`}
       />
     </Link>
@@ -95,6 +103,65 @@ export function Navbar({ variant = "page", floatingVisible }: NavbarProps) {
       <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
     </button>
   );
+
+  const renderMobileDrawer = (positionClass: string) =>
+    mobileOpen ? (
+      <div
+        className={`md:hidden ${positionClass} z-50 rounded-2xl p-5 shadow-2xl border bg-[#f7f3ea] border-[#1d1b3a]/15 text-[#1d1b3a]`}
+      >
+        <div className="flex flex-col gap-3">
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className={`py-2 px-3 rounded-lg font-sans text-base font-medium ${
+                  isActive
+                    ? "bg-[#3f409e]/10 text-[#3f409e] font-semibold"
+                    : "text-[#1d1b3a] hover:bg-[#3f409e]/5"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+    ) : null;
+
+  const floatingPill = isHeroInline ? (
+    <div
+      aria-hidden={!effectiveShowFloating}
+      className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-24px)] sm:w-[calc(100%-56px)] max-w-[1380px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        effectiveShowFloating
+          ? "opacity-100 translate-y-0 pointer-events-auto"
+          : "opacity-0 -translate-y-4 pointer-events-none"
+      }`}
+    >
+      <div className="w-full rounded-full bg-[#f7f3ea]/90 backdrop-blur-md border border-[#1d1b3a]/12 shadow-[0_14px_40px_rgba(29,27,58,0.14)] px-5 sm:px-8 h-16 sm:h-[72px] grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center">
+        <div className="justify-self-start">{renderBrand(true)}</div>
+        {renderLinks(true)}
+        <div className="justify-self-end flex items-center gap-2">
+          {renderCTA(true)}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            className="md:hidden p-2 rounded-full text-[#3f409e] hover:bg-[#3f409e]/10"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
+          </button>
+        </div>
+      </div>
+      {effectiveShowFloating && renderMobileDrawer("mt-2")}
+    </div>
+  ) : null;
 
   return (
     <>
@@ -163,62 +230,12 @@ export function Navbar({ variant = "page", floatingVisible }: NavbarProps) {
         </div>
 
         {/* Mobile Menu Drawer */}
-        {mobileOpen && (
-          <div className="md:hidden absolute inset-x-4 top-[calc(100%-8px)] z-50 rounded-2xl p-5 shadow-2xl border bg-[#f7f3ea] border-[#1d1b3a]/15 text-[#1d1b3a]">
-            <div className="flex flex-col gap-3">
-              {navLinks.map((link) => {
-                const isActive = pathname === link.href;
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`py-2 px-3 rounded-lg font-sans text-base font-medium ${
-                      isActive
-                        ? "bg-[#3f409e]/10 text-[#3f409e] font-semibold"
-                        : "text-[#1d1b3a] hover:bg-[#3f409e]/5"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        )}
+        {!hideInlineBar &&
+          renderMobileDrawer("absolute inset-x-4 top-[calc(100%-8px)]")}
       </header>
 
-      {/* Scrolled Floating Frosted-Glass Pill Navbar (Home Hero Mode) */}
-      {isHeroInline && (
-        <div
-          aria-hidden={!effectiveShowFloating}
-          className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-24px)] sm:w-[calc(100%-56px)] max-w-[1380px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            effectiveShowFloating
-              ? "opacity-100 translate-y-0 pointer-events-auto"
-              : "opacity-0 -translate-y-4 pointer-events-none"
-          }`}
-        >
-          <div className="w-full rounded-full bg-[#f7f3ea]/85 backdrop-blur-md border border-[#1d1b3a]/12 shadow-[0_14px_40px_rgba(29,27,58,0.14)] px-5 sm:px-8 h-16 sm:h-[72px] grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center">
-            <div className="justify-self-start">{renderBrand(true)}</div>
-            {renderLinks(true)}
-            <div className="justify-self-end flex items-center gap-2">
-              {renderCTA(true)}
-              <button
-                type="button"
-                onClick={() => setMobileOpen((prev) => !prev)}
-                aria-label={mobileOpen ? "Close menu" : "Open menu"}
-                className="md:hidden p-2 rounded-full text-[#3f409e] hover:bg-[#3f409e]/10"
-              >
-                {mobileOpen ? (
-                  <X className="h-5 w-5" />
-                ) : (
-                  <Menu className="h-5 w-5" />
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Scrolled Floating Frosted-Glass Pill Navbar (portaled to body so sticky sections never cover it) */}
+      {isClient && floatingPill ? createPortal(floatingPill, document.body) : null}
     </>
   );
 }

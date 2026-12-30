@@ -15,68 +15,64 @@ interface NeedCard {
 
 const NEED_CARDS: NeedCard[] = [
   {
-    eyebrow: "HELP FOR",
-    title: "PRESCHOOLS",
+    eyebrow: "ABOUT US • 01",
+    title: "QUALITY EDUCATORS",
     bgColor: "bg-[#4a52b5]",
     bullets: [
-      "Playgroup, Nursery, LKG, UKG and Daycare batches",
-      "Daily routines, health and behaviour notes",
-      "Instant child updates on the parent app",
-      "Automated fee schedules and digital receipts",
-      "Smooth enquiries and digital admissions",
+      "Passionate, trained early-childhood teachers",
+      "Warm, attentive guidance for every unique child",
+      "Encouraging curiosity, creativity and confidence",
+      "Consistent care and communication with parents",
     ],
-    image: "/images/preschool_student.jpg",
-    imageAlt: "Preschool early learning with Qodo software",
+    image: "/images/QUALITY%20EDUCATORS.png",
+    imageAlt: "Quality educators at Eduneev Kids Preschool",
   },
   {
-    eyebrow: "HELP FOR",
-    title: "SCHOOLS",
+    eyebrow: "ABOUT US • 02",
+    title: "PLAY TO LEARN",
     bgColor: "bg-[#a5445c]",
     bullets: [
-      "Grade, section and class teacher allocation",
-      "Live student and staff attendance tracking",
-      "Homework, timetables and PTM scheduling",
-      "Real-time fee collection and due reminders",
-      "Digital bonafide and leaving certificates",
+      "Learning through joyful, structured play",
+      "International-quality educational aids and toys",
+      "Storytelling, art, music and sensory discovery",
+      "Fun-filled daily activities tailored to young minds",
     ],
-    image: "/images/school%20student.webp",
-    imageAlt: "K-12 school administration with Qodo",
+    image: "/images/PLAY%20TO%20LEARN.png",
+    imageAlt: "Play-to-learn classroom activities at Eduneev Kids Preschool",
   },
   {
-    eyebrow: "HELP FOR",
-    title: "COLLEGES",
+    eyebrow: "ABOUT US • 03",
+    title: "SAFETY AND SECURITY",
     bgColor: "bg-[#3962a4]",
     bullets: [
-      "Departments, degree programmes and semesters",
-      "B.Tech, B.Sc, B.A., B.Com and MBA course setup",
-      "Faculty coordination and timetable control",
-      "Course-wise fee slabs and pending analytics",
-      "Centralized searchable student records",
+      "Child-safe classrooms and secure play areas",
+      "Continuous supervision and campus safety protocols",
+      "Clean, hygienic and regularly sanitized spaces",
+      "Peace of mind for every parent throughout the day",
     ],
-    image: "/images/college_student.png",
-    imageAlt: "College management using Qodo",
+    image: "/images/SAFETY%20AND%20SECURITY.png",
+    imageAlt: "Safe and secure preschool campus at Eduneev Kids Preschool",
   },
   {
-    eyebrow: "HELP FOR",
-    title: "CAMPUSES",
+    eyebrow: "ABOUT US • 04",
+    title: "HOMELIKE ENVIRONMENT",
     bgColor: "bg-[#9e4d97]",
     bullets: [
-      "Live metrics for principals and management",
-      "Dedicated mobile portals for every role",
-      "Instant announcements and parent feeds",
-      "Guided campus data migration and training",
-      "Unified multi-branch institution control",
+      "Warm, cheerful and nurturing atmosphere",
+      "Gentle routines that help little ones feel at home",
+      "Supportive spaces built for comfort and confidence",
+      "A loving bridge between home and first schooling",
     ],
-    image: "/images/Admissions%20%26%20Student%20Directory.png",
-    imageAlt: "Unified campus management with Qodo",
+    image: "/images/HOMELIKE%20ENVIRONMENT.png",
+    imageAlt: "Homelike preschool campus at Eduneev Kids Preschool",
   },
 ];
 
 function NeedsSpinBadge({ id }: { id: string }) {
   return (
     <Link
-      href="/services"
-      aria-label="Learn more about Qodo services"
+      href="/about"
+      aria-label="Learn more about Eduneev Kids Preschool"
       className="group relative inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white text-[#3f409e] shadow-[0_12px_30px_rgba(29,27,58,0.28)] hover:scale-105 transition-transform duration-300"
     >
       <svg
@@ -206,7 +202,7 @@ export function NeedsSection() {
   return (
     <section
       ref={sectionRef}
-      aria-label="What your institution needs"
+      aria-label="About Eduneev Kids Preschool"
       className="relative w-full h-[380svh] sm:h-[400svh] bg-white"
     >
       <div className="sticky top-0 w-full h-[100svh] overflow-hidden flex items-center bg-white">
@@ -216,26 +212,31 @@ export function NeedsSection() {
           src="/images/section2_BG.png"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none select-none absolute inset-x-0 bottom-[-10%] sm:bottom-[-13%] w-full h-full object-cover object-bottom will-change-transform z-0"
+          className="pointer-events-none select-none absolute inset-x-0 bottom-[-10%] sm:bottom-[-14%] w-full h-full object-cover object-bottom will-change-transform z-0"
         />
 
-        {/* Combined Horizontal Track: Top-Sky Headline -> Bubble-Dropping Wave Cards */}
+        {/* Combined Horizontal Track: Top-Sky About Us -> Bubble-Dropping Wave Cards */}
         <div
           ref={trackRef}
           className="relative z-20 flex h-full items-center will-change-transform"
         >
-          {/* Lead Slide: Centered Upper-Sky Intro Headline ("what is it that you need?") */}
+          {/* Lead Slide: Centered Upper-Sky About Us Intro */}
           <div
             ref={headingRef}
-            className="w-screen shrink-0 self-start pt-24 sm:pt-[104px] px-6 flex flex-col items-center justify-start text-center select-none"
+            className="w-screen shrink-0 self-start pt-24 sm:pt-[102px] px-6 flex flex-col items-center justify-start text-center select-none"
           >
-            <div className="inline-flex flex-col items-start">
-              <p className="font-sans font-light text-[#5849b4] tracking-[0.205em] leading-none text-[clamp(20px,min(4.2vw,6.2svh),60px)] pl-1">
-                what is it that
+            <div className="inline-flex flex-col items-center max-w-4xl">
+              <p className="font-sans font-semibold uppercase text-[#5849b4] tracking-[0.24em] leading-none text-[clamp(11px,1.1vw,14px)]">
+                ABOUT US
               </p>
-              <h2 className="font-serif font-medium text-[#5849b4] leading-[0.82] tracking-[-0.02em] text-[clamp(52px,min(11.5vw,17.5svh),168px)] mt-1">
-                you need?
+              <h2 className="font-serif font-medium text-[#5849b4] leading-[1.02] tracking-[-0.02em] text-[clamp(26px,min(4vw,6.2svh),58px)] mt-2">
+                It&apos;s our passion to work with children at kindergarten.
               </h2>
+              <p className="font-sans text-[#1d1b3a]/80 text-[clamp(13px,min(1.35vw,2.2svh),18px)] leading-relaxed max-w-2xl mt-2.5">
+                Welcome to Eduneev Kids Preschool where we prioritize learning
+                through play in a safe, fun-filled environment with
+                international-quality educational aids.
+              </p>
             </div>
           </div>
 
@@ -258,7 +259,7 @@ export function NeedsSection() {
                       <img
                         src={card.image}
                         alt={card.imageAlt}
-                        className="w-full h-full object-cover object-top grayscale-[40%] contrast-105 group-hover:grayscale-0 transition-all duration-500"
+                        className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                     </div>
@@ -269,7 +270,7 @@ export function NeedsSection() {
                     <p className="font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-white/85">
                       {card.eyebrow}
                     </p>
-                    <h3 className="font-serif text-3xl sm:text-4xl lg:text-[46px] font-medium text-white leading-[0.95] tracking-[-0.01em]">
+                    <h3 className="font-serif text-2xl sm:text-3xl lg:text-[38px] font-medium text-white leading-[1.0] tracking-[-0.01em]">
                       {card.title}
                     </h3>
                   </div>
@@ -293,7 +294,7 @@ export function NeedsSection() {
                   {/* Mobile Link */}
                   <div className="relative z-20 sm:hidden pt-1">
                     <Link
-                      href="/services"
+                      href="/about"
                       className="font-script text-2xl text-white underline underline-offset-4"
                     >
                       Learn more →

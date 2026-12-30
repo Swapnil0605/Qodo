@@ -5,30 +5,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 
-const HERO_EYEBROWS = [
-  "every preschool",
-  "every school",
-  "every college",
-] as const;
-
-const HERO_FRAMES = [
-  { src: "/images/hero/Frame1.png", alt: "Open campus landscape" },
-  {
-    src: "/images/hero/Frame2.png",
-    alt: "Campus landscape with preschool building",
-  },
-  {
-    src: "/images/hero/Frame3.png",
-    alt: "Campus landscape with preschool and school buildings",
-  },
-  {
-    src: "/images/hero/Frame4.png",
-    alt: "Complete campus landscape with preschool, school, and college buildings",
-  },
-] as const;
-
-type EyebrowPhase = "visible" | "scattering" | "entering";
-
 /**
  * Circular rotating CTA badge linking to /services.
  */
@@ -65,78 +41,25 @@ function HeroSpinBadge() {
 }
 
 /**
- * Section 1: Full-screen white Hero featuring:
- * - Restored scattered-blur cycling eyebrow + giant serif "matters." lockup with horizontal scroll split
- * - Three simultaneous campus illustrations (preschool left, school center-bottom, college right)
- *   filling the open flanks cleanly without covering the main headline
- * - Scroll-revealed bottom-left Qodo lead statement + rotating "learn more" badge
+ * Section 1: Full-screen Hero featuring:
+ * - Centered "Where Every Child Plays to Learn!" headline lockup
+ * - Preschool campus & playground illustration (hero_image_new.png)
+ * - Rotating "learn more" badge
  */
 export function MentalEdgeHero() {
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const activeFrameRef = useRef(0);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const showFloatingNavRef = useRef(false);
-  const [activeFrame, setActiveFrame] = useState(0);
   const [showFloatingNav, setShowFloatingNav] = useState(false);
-  const [eyebrowIndex, setEyebrowIndex] = useState(0);
-  const [eyebrowPhase, setEyebrowPhase] = useState<EyebrowPhase>("visible");
 
   useEffect(() => {
-    let t1 = 0;
-    let t2 = 0;
-    const cycleTimer = window.setInterval(() => {
-      setEyebrowPhase("scattering");
-      t1 = window.setTimeout(() => {
-        setEyebrowIndex((prev) => (prev + 1) % HERO_EYEBROWS.length);
-        setEyebrowPhase("entering");
-        t2 = window.setTimeout(() => {
-          setEyebrowPhase("visible");
-        }, 50);
-      }, 460);
-    }, 3200);
-
-    return () => {
-      window.clearInterval(cycleTimer);
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-    };
-  }, []);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    const stage = stageRef.current;
-    if (!track || !stage) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const section = sectionRef.current;
+    if (!section) return;
 
     let rafId = 0;
 
-    const updateProgress = () => {
+    const updateNavVisibility = () => {
       rafId = 0;
-      const rect = track.getBoundingClientRect();
-      const totalScrollable = Math.max(
-        1,
-        track.offsetHeight - window.innerHeight
-      );
-      const raw = -rect.top / totalScrollable;
-      const p = Math.min(1, Math.max(0, raw));
-      if (reducedMotion) {
-        stage.style.setProperty("--hero-p", "0");
-        stage.style.setProperty("--hero-lead", "1");
-      } else {
-        const lead = Math.min(1, Math.max(0, (p - 0.18) * 1.85));
-        stage.style.setProperty("--hero-p", p.toFixed(4));
-        stage.style.setProperty("--hero-lead", lead.toFixed(4));
-      }
-
-      const nextFrame = p >= 0.75 ? 3 : p >= 0.5 ? 2 : p >= 0.25 ? 1 : 0;
-      if (nextFrame !== activeFrameRef.current) {
-        activeFrameRef.current = nextFrame;
-        setActiveFrame(nextFrame);
-      }
-
+      const rect = section.getBoundingClientRect();
       const nextShowNav = rect.bottom <= window.innerHeight * 0.5;
       if (nextShowNav !== showFloatingNavRef.current) {
         showFloatingNavRef.current = nextShowNav;
@@ -146,7 +69,7 @@ export function MentalEdgeHero() {
 
     const onScroll = () => {
       if (!rafId) {
-        rafId = window.requestAnimationFrame(updateProgress);
+        rafId = window.requestAnimationFrame(updateNavVisibility);
       }
     };
 
@@ -161,101 +84,45 @@ export function MentalEdgeHero() {
     };
   }, []);
 
-  const currentEyebrow = HERO_EYEBROWS[eyebrowIndex];
-
   return (
     <section
-      ref={trackRef}
+      ref={sectionRef}
       aria-label="Hero"
-      className="relative w-full bg-white h-[185svh]"
+      className="relative w-full h-[100svh] overflow-hidden bg-[linear-gradient(90deg,#f6f2e7_0%,#faf9f5_50%,#f2f3e5_100%)] flex flex-col justify-between"
     >
+      {/* Preschool Campus & Playground Hero Background */}
       <div
-        ref={stageRef}
-        style={
-          {
-            "--hero-p": "0",
-            "--hero-lead": "0",
-          } as React.CSSProperties
-        }
-        className="sticky top-0 w-full h-[100svh] overflow-hidden bg-white flex flex-col justify-between"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-[76px] sm:top-[92px] lg:top-[100px] bottom-0 z-10 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_28px)]"
       >
-        {/* Scroll-Driven Frame-by-Frame Hero Campus Sequence */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
-        >
-          {HERO_FRAMES.map((frame, idx) => {
-            const isVisible = idx === 0 || activeFrame >= idx;
-            return (
-              <img
-                key={frame.src}
-                src={frame.src}
-                alt={frame.alt}
-                className={`absolute inset-0 w-full h-full object-cover object-bottom transition-opacity duration-300 ease-out will-change-[opacity] ${isVisible ? "opacity-100" : "opacity-0"
-                  }`}
-              />
-            );
-          })}
+        <img
+          src="/images/hero/hero_image_new.png"
+          alt="Eduneev Kids Preschool campus and outdoor playground"
+          className="w-full h-full object-cover object-bottom"
+        />
+      </div>
+
+      {/* Integrated Top Navbar */}
+      <Navbar variant="hero-inline" floatingVisible={showFloatingNav} />
+
+      {/* Center Typography Lockup (Positioned cleanly in upper-middle open sky above buildings) */}
+      <div className="relative z-20 flex-1 flex flex-col items-center justify-start pt-6 sm:pt-10 md:pt-12 lg:pt-14 px-4 text-center select-none">
+        <div className="w-full max-w-[1440px] flex flex-col items-center">
+          <h1 className="flex flex-col items-center">
+            <span className="font-sans font-light text-[#3f409e] tracking-[0.14em] leading-none text-[clamp(16px,min(3.2vw,5.2svh),46px)] drop-shadow-[0_2px_14px_rgba(255,255,255,0.95)]">
+              Where Every Child
+            </span>
+            <span className="font-serif font-medium text-[#1d1b3a] leading-[0.9] tracking-[-0.02em] text-[clamp(40px,min(8vw,15svh),118px)] mt-2 drop-shadow-[0_4px_24px_rgba(255,255,255,0.98)]">
+              Plays to Learn!
+            </span>
+          </h1>
         </div>
+      </div>
 
-        {/* Integrated Top Navbar */}
-        <Navbar variant="hero-inline" floatingVisible={showFloatingNav} />
-
-        {/* Center Typography Lockup (Positioned cleanly in upper-middle open sky above buildings) */}
-        <div className="relative z-20 flex-1 flex flex-col items-center justify-start pt-4 sm:pt-8 md:pt-10 lg:pt-12 px-4 text-center select-none">
-          <div className="w-full max-w-[1440px] flex flex-col items-center">
-            {/* Scattered-Blur Cycling Eyebrow (fixed centered in middle) */}
-            <div className="min-h-[1.2em] flex items-center justify-center">
-              <p
-                key={HERO_EYEBROWS[eyebrowIndex]}
-                aria-label={currentEyebrow}
-                className="font-sans font-light text-[#3f409e] tracking-[0.205em] leading-none text-[clamp(22px,4.8vw,70px)] drop-shadow-[0_2px_14px_rgba(255,255,255,0.95)]"
-              >
-                {currentEyebrow.split("").map((ch, idx) => {
-                  const scatterY = ((idx % 3) - 1) * 24;
-                  const scatterX = ((idx % 5) - 2) * 8;
-                  const isOut = eyebrowPhase !== "visible";
-                  return (
-                    <span
-                      key={`${eyebrowIndex}-${idx}`}
-                      style={{
-                        transitionDelay: `${idx * 22}ms`,
-                        transform: isOut
-                          ? `translate3d(${scatterX}px, ${scatterY}px, 0) scale(0.92)`
-                          : "translate3d(0, 0, 0) scale(1)",
-                        filter: isOut ? "blur(7px)" : "blur(0px)",
-                        opacity: isOut ? 0 : 1,
-                      }}
-                      className="inline-block transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                    >
-                      {ch === " " ? "\u00A0" : ch}
-                    </span>
-                  );
-                })}
-              </p>
-            </div>
-
-            {/* Huge Display Serif H1 (fixed centered in middle) */}
-            <div>
-              <h1 className="font-serif font-medium text-[#1d1b3a] leading-[0.8] tracking-[-0.02em] text-[clamp(72px,15.5vw,210px)] -mt-[0.1em] drop-shadow-[0_4px_24px_rgba(255,255,255,0.98)]">
-                matters.
-              </h1>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Row: Rotating Spin Badge Right */}
-        <div className="relative z-30 px-6 pb-6 sm:px-10 sm:pb-8 lg:px-14 lg:pb-10 flex items-end justify-end gap-6 pointer-events-none">
-          <div
-            style={{
-              opacity: "var(--hero-lead, 0)",
-              transform:
-                "translate3d(0, calc((1 - var(--hero-lead, 0)) * 26px), 0) scale(calc(0.85 + var(--hero-lead, 0) * 0.15))",
-            }}
-            className="pointer-events-auto hidden md:block mr-14 shrink-0 will-change-[transform,opacity]"
-          >
-            <HeroSpinBadge />
-          </div>
+      {/* Bottom Row: Rotating Spin Badge Right */}
+      <div className="relative z-30 px-6 pb-6 sm:px-10 sm:pb-8 lg:px-14 lg:pb-10 flex items-end justify-end gap-6 pointer-events-none">
+        <div className="pointer-events-auto hidden md:block mr-14 shrink-0">
+          <HeroSpinBadge />
         </div>
       </div>
     </section>
